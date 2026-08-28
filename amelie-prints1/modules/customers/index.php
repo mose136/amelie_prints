@@ -1,0 +1,10 @@
+<?php
+require_once __DIR__.'/../../config/database.php'; require_once __DIR__.'/../../includes/functions.php';
+$title='Customers'; require_login();
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$s=$pdo->prepare("INSERT INTO customers(name,email,phone,address) VALUES(?,?,?,?)");$s->execute([trim($_POST['name']),trim($_POST['email']),trim($_POST['phone']),trim($_POST['address'])]);flash('success','Customer added.');redirect('index.php');}
+$q=trim($_GET['q']??'');$s=$pdo->prepare("SELECT * FROM customers WHERE is_active=1 AND (name LIKE ? OR phone LIKE ? OR email LIKE ?) ORDER BY name LIMIT 100");$like="%$q%";$s->execute([$like,$like,$like]);$rows=$s->fetchAll();include __DIR__.'/../../templates/header.php';?>
+<div class="d-flex justify-content-between mb-3"><h2>Customers</h2><button class="btn btn-brand" data-bs-toggle="modal" data-bs-target="#add">Add Customer</button></div>
+<form class="mb-3"><input class="form-control" name="q" value="<?=e($q)?>" placeholder="Search customers"></form>
+<div class="card p-3"><div class="table-responsive"><table class="table"><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th></th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=e($r['name'])?></td><td><?=e($r['phone'])?></td><td><?=e($r['email'])?></td><td><?=e($r['address'])?></td><td><a class="btn btn-sm btn-outline-primary" href="../orders/create.php?customer_id=<?=$r['id']?>">New Order</a></td></tr><?php endforeach;?></tbody></table></div></div>
+<div class="modal fade" id="add"><div class="modal-dialog"><form method="post" class="modal-content"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><div class="modal-header"><h5>Add Customer</h5></div><div class="modal-body"><?php foreach(['name','email','phone'] as $f):?><div class="mb-2"><label><?=ucfirst($f)?></label><input class="form-control" name="<?=$f?>" <?=$f==='name'?'required':''?>></div><?php endforeach;?><label>Address</label><textarea class="form-control" name="address"></textarea></div><div class="modal-footer"><button class="btn btn-brand">Save</button></div></form></div></div>
+<?php include __DIR__.'/../../templates/footer.php'; ?>

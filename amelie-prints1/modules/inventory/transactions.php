@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__.'/../../config/database.php'; require_once __DIR__.'/../../includes/functions.php';
+$title='Stock Transactions'; require_login();$rows=$pdo->query("SELECT st.*,u.full_name,p.name product,v.size,v.color FROM stock_transactions st LEFT JOIN users u ON u.id=st.created_by LEFT JOIN product_variants v ON v.id=st.product_variant_id LEFT JOIN products p ON p.id=v.product_id ORDER BY st.created_at DESC LIMIT 200")->fetchAll();include __DIR__.'/../../templates/header.php';?>
+<h2>Stock Transactions</h2><div class="card p-3"><table class="table"><thead><tr><th>Date</th><th>Product</th><th>Type</th><th>Change</th><th>New Stock</th><th>Reason</th><th>User</th></tr></thead><tbody><?php foreach($rows as $r):?><tr><td><?=$r['created_at']?></td><td><?=e(($r['product']??'').' '.($r['size']??'').' '.($r['color']??''))?></td><td><?=e($r['transaction_type'])?></td><td><?=$r['quantity_change']?></td><td><?=$r['new_quantity']?></td><td><?=e($r['reason'])?></td><td><?=e($r['full_name']??'')?></td></tr><?php endforeach;?></tbody></table></div>
+<?php include __DIR__.'/../../templates/footer.php'; ?>

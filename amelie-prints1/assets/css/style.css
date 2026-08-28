@@ -1,0 +1,13 @@
+:root { --brand:#5b2a86; --gold:#d6a53a; }
+body { background:#f7f5f9; color:#25212b; }
+.sidebar { width:245px; min-height:100vh; background:linear-gradient(180deg,#3f1d5e,#5b2a86); }
+.sidebar a { display:block; color:#fff; text-decoration:none; padding:11px 10px; border-radius:8px; margin-bottom:4px; }
+.sidebar a:hover { background:rgba(255,255,255,.12); }
+.sidebar i { width:25px; }
+.text-brand { color:var(--brand)!important; }
+.card { border:0; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+.stat { border-left:4px solid var(--brand); }
+.btn-brand { background:var(--brand); color:#fff; }
+.btn-brand:hover { background:#461f68; color:#fff; }
+.table th { white-space:nowrap; }
+@media(max-width:768px){ .sidebar{width:72px}.sidebar h4{font-size:0}.sidebar h4 i{font-size:20px}.sidebar a{font-size:0;text-align:center}.sidebar i{font-size:18px} }
